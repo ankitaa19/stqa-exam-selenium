@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="FitForge Selenium Suite" parallel="false" verbose="2">
+
+    <test name="FitForgeEndToEndFlows" preserve-order="true">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.GoalChangeTest"/>
+            <class name="tests.ReminderTest"/>
+        </classes>
+    </test>
+
+</suite>
