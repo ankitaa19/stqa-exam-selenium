@@ -76,4 +76,8 @@ public class WaitHelper {
     public void pauseSeconds(long seconds) {
         pause(Duration.ofSeconds(seconds));
     }
+
+    public void slowStep() {
+        pause(TestConfig.ACTION_DELAY);
+    }
 }

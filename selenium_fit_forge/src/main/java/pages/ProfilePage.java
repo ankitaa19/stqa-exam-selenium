@@ -79,11 +79,13 @@ public class ProfilePage {
 
         Log.info("Changing goal from [" + currentGoal + "] to [" + targetGoal + "]");
         wait.firstElementWithText(allButtons, targetGoal).click();
+        wait.slowStep();
         return targetGoal;
     }
 
     public void saveProfile() {
         wait.firstElementWithText(allButtons, "Save Changes").click();
         wait.textPresent("Settings saved!");
+        wait.slowStep();
     }
 }

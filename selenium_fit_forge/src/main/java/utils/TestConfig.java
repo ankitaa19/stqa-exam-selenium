@@ -25,6 +25,7 @@ public class TestConfig {
     public static final long IMPLICIT_WAIT = 2;
     public static final long EXPLICIT_WAIT = 20;
     public static final long PAGE_LOAD_TIMEOUT = 40;
+    public static final Duration ACTION_DELAY = Duration.ofMillis(resolveActionDelayMs());
     public static final Duration MENU_DWELL_TIME = Duration.ofSeconds(3);
 
     public static final String TEST_USER_EMAIL = "ankitalokhande1683@gmail.com";
@@ -134,5 +135,22 @@ public class TestConfig {
             }
         }
         return null;
+    }
+
+    private static long resolveActionDelayMs() {
+        String configured = firstNonBlank(
+                System.getProperty("actionDelayMs"),
+                System.getenv("SELENIUM_ACTION_DELAY_MS")
+        );
+
+        if (configured == null) {
+            return 800;
+        }
+
+        try {
+            return Math.max(0, Long.parseLong(configured));
+        } catch (NumberFormatException ignored) {
+            return 800;
+        }
     }
 }

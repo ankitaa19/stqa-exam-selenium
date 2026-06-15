@@ -26,6 +26,7 @@ public class LoginPage {
         driver.get(TestConfig.BASE_URL);
         wait.pageReady();
         wait.visible(By.tagName("body"));
+        wait.slowStep();
     }
 
     public void openLoginScreenFromDefaultAuthPage() {
@@ -35,11 +36,13 @@ public class LoginPage {
             Log.info("Signup screen detected. Clicking existing account sign-in control.");
             clickButtonByText("Sign in");
             waitForLoginScreen();
+            wait.slowStep();
             return;
         }
 
         if (isLoginVisible()) {
             Log.info("Login screen is already visible.");
+            wait.slowStep();
             return;
         }
 
@@ -47,8 +50,10 @@ public class LoginPage {
             Log.info("Auth page state unclear. Opening signup and returning to login.");
             clickButtonByText("Sign up");
             wait.textPresent("Create your account");
+            wait.slowStep();
             clickButtonByText("Sign in");
             waitForLoginScreen();
+            wait.slowStep();
         }
     }
 
@@ -59,7 +64,13 @@ public class LoginPage {
         driver.findElement(emailInput).sendKeys(email);
         wait.visible(passwordInput).clear();
         driver.findElement(passwordInput).sendKeys(password);
+        wait.slowStep();
         clickButtonByText("Sign In");
+        wait.slowStep();
+    }
+
+    public void waitForAuthenticationError(String message) {
+        wait.textPresent(message);
     }
 
     public boolean isLoginVisible() {

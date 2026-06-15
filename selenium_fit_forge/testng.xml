@@ -7,6 +7,9 @@
             <class name="tests.LoginTest"/>
             <class name="tests.GoalChangeTest"/>
             <class name="tests.ReminderTest"/>
+            <class name="tests.ExerciseLibraryTest"/>
+            <class name="tests.BmiCalculatorTest"/>
+            <class name="tests.DietCalendarTest"/>
         </classes>
     </test>
 

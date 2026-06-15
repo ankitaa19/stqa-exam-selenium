@@ -49,6 +49,7 @@ public class ReminderPage {
         );
         toggle.click();
         wait.visible(timeInput);
+        wait.slowStep();
     }
 
     public String setNextWorkoutReminderTime() {
@@ -71,12 +72,14 @@ public class ReminderPage {
                 reminderTime
         );
         wait.firstMatching(timeInput, element -> reminderTime.equals(element.getAttribute("value")));
+        wait.slowStep();
         return reminderTime;
     }
 
     public void saveReminder() {
         wait.firstElementWithText(allButtons, "Save Changes").click();
         wait.textPresent("Settings saved!");
+        wait.slowStep();
     }
 
     public boolean isReminderSaved(String expectedTime) {

@@ -46,8 +46,10 @@ public class SidebarPage {
     public void clickMenu(String label) {
         Log.info("Opening sidebar menu: " + label);
         WebElement link = wait.firstElementWithText(desktopLinks, label);
+        wait.slowStep();
         link.click();
         wait.pageReady();
+        wait.slowStep();
     }
 
     public void visitAllMenusWithDwell() {
@@ -62,6 +64,10 @@ public class SidebarPage {
 
     public String currentPageText() {
         return wait.visible(By.tagName("body")).getText();
+    }
+
+    public void waitForText(String text) {
+        wait.textPresent(text);
     }
 
     private void visitMenusWithDwell(List<String> labels) {
